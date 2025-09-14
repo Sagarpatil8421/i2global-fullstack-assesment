@@ -1,0 +1,38 @@
+# Frontend dependencies
+notes-app-frontend/node_modules/
+notes-app-frontend/.next/
+notes-app-frontend/out/
+notes-app-frontend/dist/
+notes-app-frontend/.env
+
+# Backend environment
+notes-app-backend/env/
+notes-app-backend/venv/
+notes-app-backend/*.env
+
+# Python cache
+notes-app-backend/__pycache__/
+notes-app-backend/*.pyc
+notes-app-backend/*.pyo
+notes-app-backend/*.pyd
+
+# Database
+notes-app-backend/*.sqlite3
+
+# Django migration files
+notes-app-backend/**/migrations/*
+
+# Logs
+*.log
+
+# Editor files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# OS files
+.DS_Store
+Thumbs.db
