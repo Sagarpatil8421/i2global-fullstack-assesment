@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import SignupView, LoginView   # LoginView will be added in Step 8
+from .views import SignupView, LoginView
 
 urlpatterns = [
     path('signup/', SignupView.as_view(), name='signup'),

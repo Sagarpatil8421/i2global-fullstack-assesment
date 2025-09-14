@@ -9,8 +9,13 @@ class CreateNoteView(generics.CreateAPIView):
     serializer_class = NoteSerializer
 
 class ListNotesView(generics.ListAPIView):
-    queryset = Note.objects.all()
     serializer_class = NoteSerializer
+
+    def get_queryset(self):
+        user_id = self.request.query_params.get("user_id")
+        if user_id:
+            return Note.objects.filter(user=user_id)
+        return Note.objects.none()
 
 class UpdateNoteView(generics.UpdateAPIView):
     queryset = Note.objects.all()

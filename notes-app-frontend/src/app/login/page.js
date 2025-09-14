@@ -1,38 +1,48 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { useRouter } from "next/navigation"
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { loginUser } from "@/services/api";  
 
 export default function Login() {
-  const router = useRouter()
-  
-  // state for login form
+  const router = useRouter();
+
   const [formData, setFormData] = useState({
     email: "",
     password: ""
-  })
+  });
 
-  // handle input change
+  const [message, setMessage] = useState(""); 
+
   const handleChange = (e) => {
-    const { name, value } = e.target
-    setFormData(prev => ({
+    const { name, value } = e.target;
+    setFormData((prev) => ({
       ...prev,
-      [name]: value
-    }))
-  }
+      [name]: value,
+    }));
+  };
 
-  // handle login form submit
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    console.log("Form Data:", formData)
-    // here actual login API call will go
-  }
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const res = await loginUser(formData);
+      setMessage("Login successful!");
+      console.log("User data:", res.data);
+      
+      // Store user data in localStorage
+      localStorage.setItem("user", JSON.stringify(res.data.user));
+      
+      router.push("/");
+    } catch (error) {
+      setMessage("Invalid email or password.");
+    }
+  };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#fdf9ec]">
       <div className="bg-[#fefaf3] border rounded-md shadow-lg w-80">
         
-        {/* top bar of login box (like a window) */}
+        {/* top bar */}
         <div className="flex items-center justify-between px-3 py-1 bg-gradient-to-r from-orange-200 to-orange-100 rounded-t-md border-b">
           <span className="text-sm text-amber-900">Login</span>
           <div className="flex space-x-1">
@@ -57,7 +67,7 @@ export default function Login() {
               value={formData.email}
               onChange={handleChange}
               placeholder="Email"
-              className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:text-amber-900"
+              className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:text-amber-900 "
               required
             />
           </div>
@@ -80,10 +90,7 @@ export default function Login() {
 
           {/* action buttons */}
           <div className="flex justify-between">
-            <button
-              type="submit"
-              className="px-4 py-2 bg-orange-300 hover:bg-orange-400 text-white font-medium rounded-md text-sm transition"
-            >
+            <button type="submit" className="px-4 py-2 bg-orange-300 hover:bg-orange-400 text-white font-medium rounded-md text-sm transition">
               Login
             </button>
             <button
@@ -94,8 +101,10 @@ export default function Login() {
               Register
             </button>
           </div>
+
+          {message && <p className="mt-3 text-center text-amber-900">{message}</p>}
         </form>
       </div>
     </div>
-  )
+  );
 }

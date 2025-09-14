@@ -7,13 +7,11 @@ from .models import User
 from .serializers import UserSerializer
 
 
-# ✅ Signup API (already provided earlier)
 class SignupView(generics.CreateAPIView):
     queryset = User.objects.all()
     serializer_class = UserSerializer
 
 
-# ✅ Login API (newly added)
 class LoginView(APIView):
     def post(self, request):
         email = request.data.get("email")

@@ -1,0 +1,6 @@
+Django==5.2.6
+djangorestframework==3.16.1
+django-cors-headers==4.8.0
+djongo==1.2.31
+pymongo==4.15.0
+dnspython==2.8.0
